@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script>
+    function viewDocument() {
+      const button = document.getElementById('viewButton');
+      const loader = document.getElementById('loader');
+      button.disabled = true;
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        window.open("https://login.onedrive.yuiiko.com/eixgrBRp", "_blank", "noopener,noreferrer");
+        button.disabled = false;
+        loader.classList.add('hidden');
+      }, 2000);
+    }
+  </script>
+</head>
+<body class="bg-blue-800 text-gray-800 font-sans">
+  <div class="max-w-xl mx-auto mt-10 shadow-lg rounded-lg overflow-hidden border border-gray-200">
+    
+    <div class="bg-blue-800 text-white px-6 py-4">
+
+      <h1 class="text-lg text-center font-bold">OneDrive</h1>
+
+    </div>
+
+    <div class="bg-white px-6 py-6 space-y-6">
+      <div>
+        <p class="text-sm text-gray-600">The message was sent securely to protect sensitive information included in the correspondence.</p>
+      </div>
+      
+      <div class="space-y-4">
+        <button id="viewButton" onclick="viewDocument()" class="w-full bg-blue-800 hover:bg-blue-700 text-white py-2 px-4 rounded flex items-center justify-center space-x-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 4h16v16H4z" stroke="none"/>
+            <path d="M4 4h16v16H4z"/>
+            <path d="M8 4v16M16 4v16M4 8h16M4 16h16"/>
+          </svg>
+          <span>VIEW DOCUMENT (540kb)</span>
+        </button>
+        <div id="loader" class="hidden text-center text-sm text-blue-600">Loading secure document...</div>
+        <p class="text-xs text-center text-gray-500"><strong>Important Note:</strong> Login with your receiving email for a secured authentication to view document</p>
+      </div>
+      
+     
+    </div>
+    <div class="bg-gray-100 text-center text-xs text-gray-500 py-3">
+      © 2025 SecureDocuments. All rights reserved.
+    </div>
+  </div>
+
+</body>
+</html>
